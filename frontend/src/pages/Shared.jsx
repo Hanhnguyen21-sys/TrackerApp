@@ -1,9 +1,21 @@
-import React, { useState } from "react";
+// Home.jsx
+import React, { useMemo, useEffect, useState } from "react";
 import TopNav from "../components/layout/TopNav";
 import BoardCard from "../components/layout/BoardCard";
 import Sidebar from "../components/layout/Sidebar";
 
-const sharedBoards = [
+// MUI (for the popup modal that matches your TopNav style)
+import {
+  Dialog,
+  DialogTitle,
+  DialogContent,
+  DialogActions,
+  Button,
+  TextField,
+  Box,
+} from "@mui/material";
+
+const seedBoards = [
   {
     id: 1,
     teamName: "Team Alpha",
@@ -27,25 +39,49 @@ const sharedBoards = [
   },
 ];
 
-export default function Shared() {
-  const [showCreateBoardCard, setShowCreateBoardCard] = useState(false);
+export default function Home() {
+  // Boards (use seed data for now; later replace with fetch from backend)
+  const [boards, setBoards] = useState(seedBoards);
+
+  // search
+  const [searchQuery, setSearchQuery] = useState("");
+  const [appliedQuery, setAppliedQuery] = useState("");
+
+  const handleSearch = () => setAppliedQuery(searchQuery.trim());
+
+  const filteredBoards = useMemo(() => {
+    const q = appliedQuery.toLowerCase();
+    if (!q) return boards;
+    return boards.filter(
+      (b) =>
+        (b.title || "").toLowerCase().includes(q) ||
+        (b.teamName || "").toLowerCase().includes(q)
+    );
+  }, [boards, appliedQuery]);
 
   return (
-    <div className="bg-gray-100 min-h-screen">
-      <TopNav />
-      <div className="flex">
+    <div className="home-container bg-gray-100 min-h-screen">
+      <TopNav
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        onSearch={handleSearch}
+      />
+
+      <div className="main-layout flex">
         <Sidebar />
-        <main className="flex-1 p-4">
-          <section className="mb-6">
-            <h2 className="text-xl font-semibold mb-4">Shared Projects</h2>
+
+        <main className="main-content flex-1 p-4">
+          {/* Recently viewed */}
+          <section className="recently-viewed-section mb-6">
+            <h2 className="text-xl font-semibold mb-4">Shared Project</h2>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {sharedBoards.map((b) => (
+              {boards.map((b) => (
                 <BoardCard
                   key={b.id}
                   teamName={b.teamName}
                   title={b.title}
                   imageUrl={b.imageUrl}
-                  onClick={() => console.log("open shared project", b.id)}
+                  onClick={() => console.log("open board", b.id)}
                   onStar={() => console.log("star", b.id)}
                 />
               ))}

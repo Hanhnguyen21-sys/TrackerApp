@@ -63,7 +63,7 @@ export default function Sidebar() {
           {/* Workspace name */}
           <div className="flex-1">
             <div className="text-white/90 font-semibold leading-snug">
-              project 1
+              User N
             </div>
           </div>
 
