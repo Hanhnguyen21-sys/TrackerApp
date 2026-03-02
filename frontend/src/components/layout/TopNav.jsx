@@ -1,30 +1,83 @@
 import React from "react";
-import { AppBar, Toolbar, IconButton, TextField, Button } from "@mui/material";
+import {
+  AppBar,
+  Toolbar,
+  IconButton,
+  TextField,
+  Button,
+  Box,
+} from "@mui/material";
 import SearchIcon from "@mui/icons-material/Search";
 import AccountCircle from "@mui/icons-material/AccountCircle";
 import AddIcon from "@mui/icons-material/Add";
-
-const TopNav = () => {
+import logo from "../../assets/logo.jpg"; // Adjust the path to your logo image
+const TopNav = ({ searchQuery, setSearchQuery, onSearch }) => {
   return (
-    <AppBar position="sticky">
-      <Toolbar>
-        <IconButton edge="start" color="inherit" aria-label="app icon">
-          {/* Replace with your app icon */}
-          <img
-            src="/path/to/app-icon.png"
-            alt="App Icon"
-            style={{ height: "40px" }}
-          />
-        </IconButton>
-        <TextField
-          variant="outlined"
-          placeholder="Search..."
-          size="small"
-          style={{ flexGrow: 1, margin: "0 16px" }}
+    <AppBar position="sticky" color="primary">
+      <Toolbar sx={{ display: "flex", alignItems: "center" }}>
+        {/* LEFT: Logo */}
+        <Box
+          component="img"
+          src={logo}
+          alt="TrackerApp Logo"
+          sx={{
+            height: 40, // control logo size here
+            cursor: "pointer",
+          }}
         />
-        <Button variant="contained" color="primary" startIcon={<AddIcon />}>
-          New
-        </Button>
+        {/* CENTER: Search + New */}
+        <Box
+          sx={{
+            display: "flex",
+            alignItems: "center",
+            gap: 2,
+            mx: "auto",
+          }}
+        >
+          <TextField
+            variant="outlined"
+            placeholder="Search..."
+            size="small"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            sx={{
+              width: 300,
+              input: {
+                color: "white",
+              },
+              "& .MuiOutlinedInput-root": {
+                "& fieldset": {
+                  borderColor: "rgba(255,255,255,0.5)",
+                },
+                "&:hover fieldset": {
+                  borderColor: "white",
+                },
+                "&.Mui-focused fieldset": {
+                  borderColor: "white",
+                },
+              },
+              "& .MuiInputBase-input::placeholder": {
+                color: "white",
+                opacity: 0.7,
+              },
+            }}
+          />
+          <Button
+            variant="contained"
+            onClick={onSearch}
+            sx={{
+              backgroundColor: "white",
+              color: "#1A3263",
+              textTransform: "none",
+              fontWeight: 600,
+              "&:hover": { backgroundColor: "#E3F2FD" },
+            }}
+          >
+            Search
+          </Button>
+        </Box>
+
+        {/* RIGHT: Account */}
         <IconButton color="inherit">
           <AccountCircle />
         </IconButton>
